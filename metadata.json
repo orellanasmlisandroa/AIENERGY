@@ -1,0 +1,6 @@
+{
+  "name": "AIENERGY",
+  "description": "Aplicación web interactiva para los socios del gimnasio AIENERGY, con reserva de clases, gestión de cuotas, marcas de WOD, perfil y ranking de la comunidad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

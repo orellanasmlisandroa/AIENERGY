@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "Socio": {
+      "title": "Socio",
+      "description": "Perfil del socio del gimnasio AIENERGY, incluyendo estadísticas y marcas.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nombre": { "type": "string" },
+        "email": { "type": "string" },
+        "nivel": { "type": "number" },
+        "rol": { "type": "string" },
+        "tipoCrossfitter": { "type": "string" },
+        "planId": { "type": "string" },
+        "prs": { "type": "object" },
+        "asistencia": { "type": "array" }
+      },
+      "required": ["userId", "nombre", "email"]
+    },
+    "Clase": {
+      "title": "Clase",
+      "description": "Sesiones y clases de entrenamiento disponibles en el gimnasio.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "titulo": { "type": "string" },
+        "tipo": { "type": "string" },
+        "coachNombre": { "type": "string" },
+        "coachAvatar": { "type": "string" },
+        "horaInicio": { "type": "string" },
+        "horaFin": { "type": "string" },
+        "diaSemana": { "type": "number" },
+        "fecha": { "type": "string" },
+        "plazasTotales": { "type": "number" },
+        "plazasReservadas": { "type": "number" },
+        "reservadosUids": { "type": "array" }
+      },
+      "required": ["id", "titulo", "tipo", "horaInicio", "horaFin", "plazasTotales"]
+    },
+    "Reserva": {
+      "title": "Reserva",
+      "description": "Registro de reservas de clases realizadas por los socios.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "claseId": { "type": "string" },
+        "usuarioId": { "type": "string" },
+        "usuarioNombre": { "type": "string" },
+        "fecha": { "type": "string" },
+        "horaInicio": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "claseId", "usuarioId", "fecha", "status"]
+    },
+    "Plan": {
+      "title": "Plan",
+      "description": "Planes de membresía o cuotas disponibles en la plataforma.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nombre": { "type": "string" },
+        "precio": { "type": "number" },
+        "periodo": { "type": "string" },
+        "caracteristicas": { "type": "array" },
+        "renovacion": { "type": "string" }
+      },
+      "required": ["id", "nombre", "precio"]
+    },
+    "WOD": {
+      "title": "WOD",
+      "description": "Entrenamiento del día (Workout of the Day) para la comunidad.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fecha": { "type": "string" },
+        "titulo": { "type": "string" },
+        "tipo": { "type": "string" },
+        "modo": { "type": "string" },
+        "calentamiento": { "type": "array" },
+        "skill": { "type": "string" },
+        "skillDetalle": { "type": "string" },
+        "wodDetalles": { "type": "array" },
+        "rxDetalle": { "type": "string" }
+      },
+      "required": ["id", "fecha", "titulo"]
+    },
+    "Marca": {
+      "title": "Marca",
+      "description": "Marcas y resultados guardados por el socio para un WOD.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "usuarioId": { "type": "string" },
+        "fecha": { "type": "string" },
+        "resultado": { "type": "string" },
+        "notas": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "usuarioId", "fecha", "resultado"]
+    },
+    "MuroPost": {
+      "title": "MuroPost",
+      "description": "Publicaciones del muro de noticias o logros deportivos.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "autorNombre": { "type": "string" },
+        "autorAvatar": { "type": "string" },
+        "autorRol": { "type": "string" },
+        "tiempoRelative": { "type": "string" },
+        "contenido": { "type": "string" },
+        "imagenUrl": { "type": "string" },
+        "likes": { "type": "number" },
+        "likesUids": { "type": "array" },
+        "commentsCount": { "type": "number" },
+        "esPrAlert": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "autorNombre", "contenido", "createdAt"]
+    }
+  },
+  "firestore": {
+    "socios/{userId}": {
+      "schema": "Socio",
+      "description": "Perfil y datos del socio, llaveada por su userId de auth."
+    },
+    "clases/{claseId}": {
+      "schema": "Clase",
+      "description": "Clases programadas con su estado de reservas."
+    },
+    "reservas/{reservaId}": {
+      "schema": "Reserva",
+      "description": "Reservas de clases del gimnasio."
+    },
+    "planes/{planId}": {
+      "schema": "Plan",
+      "description": "Membresías del gimnasio AIENERGY."
+    },
+    "wods/{wodId}": {
+      "schema": "WOD",
+      "description": "Entrenamientos del día por fecha."
+    },
+    "marcas/{marcaId}": {
+      "schema": "Marca",
+      "description": "Resultados de WODs guardados por los socios."
+    },
+    "muro/{postId}": {
+      "schema": "MuroPost",
+      "description": "Publicación o actualización en el feed de la comunidad."
+    }
+  }
+}

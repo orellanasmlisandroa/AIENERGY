@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Rules for socio profile
+    match /socios/{userId} {
+      allow read: if isSignedIn();
+      // Allow creation/modification of own profile
+      allow create, update: if isOwner(userId);
+    }
+
+    // Rules for classes
+    match /clases/{claseId} {
+      allow read: if isSignedIn();
+      // Anyone signed in can update classes to increment/decrement available slots and add/remove themselves from the list
+      allow create, update: if isSignedIn();
+    }
+
+    // Rules for bookings
+    match /reservas/{reservaId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.usuarioId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.usuarioId == request.auth.uid;
+    }
+
+    // Rules for memberships/plans
+    match /planes/{planId} {
+      allow read: if isSignedIn();
+      allow write: if false; // Read-only for clients, managed in DB setup or admin
+    }
+
+    // Rules for WODs
+    match /wods/{wodId} {
+      allow read: if isSignedIn();
+      allow write: if false; // Read-only for clients, system defined
+    }
+
+    // Rules for WOD results (marcas)
+    match /marcas/{marcaId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.usuarioId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.usuarioId == request.auth.uid;
+    }
+
+    // Rules for Community feed
+    match /muro/{postId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn();
+      allow delete: if isSignedIn() && (resource.data.autorNombre == request.auth.displayName || exists(/databases/$(database)/documents/socios/$(request.auth.uid)));
+    }
+  }
+}
